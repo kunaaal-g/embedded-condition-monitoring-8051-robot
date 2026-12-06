@@ -68,8 +68,8 @@ The output interface consists of a 16×2 LCD in 4-bit mode, green/yellow/red sta
 ├── README.md
 ├── src/
 │   └── embedded_condition_monitoring.c
-├── docs/
-│   └── project_report.docx
+├── project report/
+│   └── embedded condition monitoring_project report_kunal gadhave.pdf
 ├── figures/
    └── images extracted from the report
 
