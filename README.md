@@ -2,183 +2,133 @@
 
 An AT89C51-based embedded condition-monitoring proof of concept, implemented in Embedded C and verified through Proteus simulation.
 
-## Project Overview
+## Project overview
 
-This project demonstrates an embedded condition-monitoring unit designed for Joint 3 (J3) of a 4-DOF industrial robotic manipulator.
+This project demonstrates the decision and operator-indication part of a condition-monitoring unit for Joint 3 (J3) of a 4-DOF industrial robotic manipulator. Three push buttons represent current, temperature and vibration condition inputs. The AT89C51 reads these active-LOW inputs and classifies the joint condition as **NORMAL**, **WARNING** or **FAULT**.
 
-The system uses an AT89C51 microcontroller to monitor three simulated condition inputs:
+The output interface consists of a 16×2 LCD in 4-bit mode, green/yellow/red status LEDs, and a buzzer driven through a BC547 transistor.
 
-- Motor current
-- Temperature
-- Vibration
+> **Important scope note:** The buttons are input simulators, not physical sensors. The Proteus simulation verifies firmware decision logic and the output interface; it does not validate real sensor measurement accuracy or real-world machine health.
 
-Based on the input conditions, the firmware classifies the joint state into three categories:
+## Features
 
-- **NORMAL**
-- **WARNING**
-- **FAULT**
+- AT89C51 (8051-family) microcontroller
+- Embedded C firmware for Keil C51
+- Active-LOW inputs representing current, temperature and vibration conditions
+- NORMAL / WARNING / FAULT state classification
+- 16×2 LCD interfacing in 4-bit mode
+- Three status LEDs and transistor-driven buzzer
+- Proteus 8 Professional circuit simulation
+- Fault-cause message and fault-count display
 
-The system communicates its status through a 16×2 LCD, three status LEDs and an audible buzzer driven using a BC547 transistor.
+## System architecture
 
-> **Important:** Push buttons are used to simulate condition inputs instead of actual sensors. The project verifies the embedded decision logic and output interface through simulation, not real-world sensor measurement accuracy.
+1. Three condition switches connect to P3.0, P3.1 and P3.2.
+2. The firmware reads the active-LOW inputs and evaluates the active condition pattern.
+3. LCD control/data signals use P2.0, P2.1 and P2.4–P2.7.
+4. Green, yellow and red LEDs are driven from P1.0, P1.1 and P1.2.
+5. P3.3 drives the BC547 buzzer stage through a 1 kΩ base resistor.
 
-## Key Features
+## Pin assignment
 
-- AT89C51 (8051-family) microcontroller.
-- Embedded C firmware using Keil C51.
-- Active-LOW condition inputs.
-- Three-state condition classification.
-- 16×2 LCD interfacing in 4-bit mode.
-- Green, yellow and red LED indicators.
-- BC547 transistor-based buzzer driver.
-- Proteus 8 Professional circuit simulation.
-- Fault-cause messages and fault-count display.
-
-## System Architecture
-
-The system follows this sequence:
-
-1. Condition inputs are provided through three push buttons.
-2. The AT89C51 reads the inputs through Port 3.
-3. Embedded C firmware evaluates the active input conditions.
-4. The controller determines the operating state.
-5. The LCD displays the condition and its cause.
-6. LEDs and the buzzer provide visual and audible alerts.
-
-## Hardware Components
-
-| Component | Specification |
-|---|---|
-| Microcontroller | AT89C51 |
-| Crystal | 11.0592 MHz |
-| LCD | 16×2 LM016L |
-| Transistor | BC547 NPN |
-| LEDs | Green, Yellow, Red |
-| Push Buttons | Normally Open |
-| Pull-up Resistors | 10 kΩ |
-| LED Resistors | 200 Ω |
-| Buzzer Base Resistor | 1 kΩ |
-| Power Supply | +5 V DC |
-| Contrast Potentiometer | 10 kΩ |
-
-## Microcontroller Pin Configuration
-
-| Function | AT89C51 Port |
+| Function | AT89C51 pin / port |
 |---|---|
 | LCD RS | P2.0 |
-| LCD Enable | P2.1 |
-| LCD Data D4–D7 | P2.4–P2.7 |
+| LCD E | P2.1 |
+| LCD D4–D7 | P2.4–P2.7 |
 | Green LED | P1.0 |
 | Yellow LED | P1.1 |
 | Red LED | P1.2 |
-| Current Input | P3.0 |
-| Temperature Input | P3.1 |
-| Vibration Input | P3.2 |
-| Buzzer Driver | P3.3 |
+| Current input | P3.0 |
+| Temperature input | P3.1 |
+| Vibration input | P3.2 |
+| Buzzer driver | P3.3 |
 
-## Software and Simulation Tools
+## Components
 
-- **Programming Language:** Embedded C
-- **IDE and Compiler:** Keil µVision / Keil C51
-- **Circuit Design and Simulation:** Proteus 8 Professional
-- **Controller Architecture:** 8051
+- AT89C51 microcontroller
+- 11.0592 MHz crystal and two 33 pF capacitors
+- 16×2 LCD (LM016L / HD44780-compatible)
+- Three LEDs and 200 Ω current-limiting resistors
+- Push buttons and 10 kΩ pull-up resistors
+- BC547 NPN transistor and 1 kΩ base resistor
+- 10 kΩ LCD contrast potentiometer
+- +5 V supply and reset network
 
-## Operating Conditions
+## Software and simulation tools
 
-| Condition | LCD / Indicator | Buzzer |
-|---|---|---|
-| No active input | NORMAL – Green LED | OFF |
-| Current input active | FAULT – Red LED | ON |
-| Temperature input active | WARNING – Yellow LED | OFF |
-| Vibration input active | WARNING indication; severity depends on active-input count | Depends on firmware logic |
+- Keil µVision / Keil C51 compiler
+- Proteus 8 Professional (ISIS / VSM)
+- Embedded C
 
-## How to Build and Simulate
-
-### Step 1: Compile the Embedded C Program
-
-1. Open Keil µVision.
-2. Create a new project and select AT89C51.
-3. Add `src/embedded_condition_monitoring.c`.
-4. Configure the clock frequency to 11.0592 MHz.
-5. Enable HEX file generation.
-6. Build the project.
-
-### Step 2: Simulate in Proteus
-
-1. Open Proteus 8 Professional.
-2. Recreate the circuit using the component and pin configuration documented in this repository.
-3. Load the generated HEX file into the AT89C51 component.
-4. Set the microcontroller clock to 11.0592 MHz.
-5. Start the simulation.
-6. Operate the condition-input switches and observe the LCD, LEDs and buzzer response.
-
-## Repository Structure
+## Repository structure
 
 ```text
-embedded-condition-monitoring-8051-robot/
-│
+.
 ├── README.md
-│
 ├── src/
 │   └── embedded_condition_monitoring.c
-│
 ├── docs/
 │   └── project_report.docx
-│
 ├── figures/
-│   └── Project diagrams and simulation images
-│
+│   └── images extracted from the report
 └── simulation/
-    └── Proteus project files (if available)
+    └── add Proteus project files here
 ```
 
-## Simulation Results
+## Build and simulate
 
-The project report documents the following observed simulation conditions:
+1. Open Keil µVision and create a project targeting **AT89C51**.
+2. Add `src/embedded_condition_monitoring.c` to the project.
+3. Configure the target clock as **11.0592 MHz** and enable HEX-file generation.
+4. Build the project and resolve any compiler errors.
+5. In Proteus, assemble the circuit using the pin assignment above.
+6. Load the generated HEX file into the AT89C51 model and set its clock to 11.0592 MHz.
+7. Run the simulation and operate the current, temperature and vibration switches.
 
-- Normal operating condition.
-- Current fault condition.
-- Temperature warning condition.
-- Vibration warning condition.
+The original report describes the Keil and Proteus workflow in Chapter 6.
 
-The LCD messages and LED indications were observed in Proteus simulation.
+## Expected simulation behaviour
 
-These results demonstrate the firmware decision logic and output interface. They do not establish real sensor accuracy or industrial fault-detection performance.
+| Input condition | Expected state / indication |
+|---|---|
+| No input active | NORMAL; green LED; buzzer off |
+| Current input active | FAULT; red LED; buzzer on |
+| Temperature input active | WARNING; yellow LED; buzzer off |
+| Vibration input active | WARNING indication; output escalation follows the firmware's active-input count logic |
+
+The report's Proteus captures and observed results are included in the `figures/` directory and documented in Chapter 7 of the report.
 
 ## Limitations
 
-- Push buttons are used instead of physical current, temperature and vibration sensors.
-- No ADC or analogue signal-conditioning stage is implemented.
+- Push buttons substitute for current, temperature and vibration sensors.
+- No analogue signal conditioning, ADC, calibration or sensor accuracy testing is included.
 - Only Joint 3 is monitored.
-- No real-time sensor data logging or trend analysis is included.
-- The system does not control or automatically stop the robot.
-- The circuit is not a safety-rated industrial protection system.
-- Physical hardware implementation requires electrical design review and validation.
+- No data logging, trend analysis, PLC communication or robot shutdown function is implemented.
+- The circuit is a simulation-based proof of concept, not a safety-rated interlock.
+- The report notes that the LED drive arrangement should be reviewed for a physical AT89C51 implementation; hardware current-drive constraints must be addressed before building a real board.
 
-## Future Scope
+## Future work
 
-- Integration of actual current, temperature and vibration sensors.
-- ADC interfacing and signal conditioning.
-- Sensor calibration and noise filtering.
-- Monitoring all four robotic manipulator joints.
-- Event logging and serial communication.
-- PLC or industrial monitoring-system integration.
-- Hardware implementation and experimental validation.
+- Integrate suitable current, temperature and vibration sensors.
+- Add signal conditioning, ADC conversion, filtering and calibration.
+- Derive thresholds from measured baseline data.
+- Extend monitoring to all four manipulator joints.
+- Add event logging and serial / PLC communication.
+- Build and validate the circuit on hardware with calibrated instruments.
 
-## Project Information
+## Project details
 
-- **Project:** Embedded Condition Monitoring System for a 4-DOF Industrial Robotic Manipulator
 - **Subject:** Embedded System Design
 - **Department:** Mechatronics Engineering
 - **Institution:** SVPM's College of Engineering, Malegaon (Bk.), Baramati
-- **Academic Year:** 2026–2027
-- **Project Supervisor:** Prof. V. G. Matkar
+- **Academic year stated in report:** 2026–2027
+- **Supervisor stated in report:** Prof. V. N. Matkar
 
-## Contributor
+## Contributors and attribution
 
-- Kunal Nitin Gadhave
-
+The submitted academic report lists Kunal Nitin Gadhave, Shankar Bharat Bhoite and Sahil Vijay Kadam as project submitters. Please retain accurate attribution and confirm contributor permissions before publishing source material under an open-source licence.
 
 ## Disclaimer
 
-This is an academic simulation-based proof of concept. It is not intended for direct deployment in industrial machinery. Actual implementation requires validated sensors, appropriate electrical protection, hardware testing and machine-safety assessment.
+This repository documents an academic simulation project. It is not intended for direct deployment on industrial machinery. Real deployment requires sensor validation, electrical design review, hardware testing and appropriate machine-safety engineering.
