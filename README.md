@@ -71,9 +71,8 @@ The output interface consists of a 16×2 LCD in 4-bit mode, green/yellow/red sta
 ├── docs/
 │   └── project_report.docx
 ├── figures/
-│   └── images extracted from the report
-└── simulation/
-    └── add Proteus project files here
+   └── images extracted from the report
+
 ```
 
 ## Build and simulate
