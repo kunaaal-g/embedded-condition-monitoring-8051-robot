@@ -1,0 +1,3 @@
+No open-source licence has been added in this starter package.
+Before adding a licence, confirm that all contributors named in the submitted report agree
+to the public release and chosen licence. Until then, retain the applicable rights and permissions.

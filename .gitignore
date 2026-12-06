@@ -1,0 +1,17 @@
+# Keil / 8051 build outputs
+*.hex
+*.obj
+*.lst
+*.m51
+*.abs
+*.plg
+*.uvguix.*
+*.uvoptx
+*.uvprojx.user
+# Proteus temporary files
+*.bak
+*.pdsprj.DESKTOP*
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
